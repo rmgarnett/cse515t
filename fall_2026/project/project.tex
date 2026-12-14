@@ -180,8 +180,8 @@ functions we are dealing with.
 
 \begin{itemize}
 \item
-  Make a heatmap of the value of the Branin function over the domain $\mc{X} =
-  [-5, 10] \times [0, 15]$ using a dense grid of values, with 1000 values per
+  Make a heatmap of the value of the Goldstein--Price function over the domain $\mc{X} =
+  [-2, 2] \times [-2, 2]$ using a dense grid of values, with 1000 values per
   dimension, forming a $1000 \times 1000$ image.
 \item
   Describe the behavior of the function. Does it appear \emph{stationary?} (That
@@ -203,14 +203,14 @@ build a useful model of the objective function. If we can't find an informative
 model that can make reasonable predictions, it would be foolish to try to use
 the model to make decisions.
 
-We begin with the Branin function where we can make useful diagnostic plots. For
+We begin with the Goldstein--Price function where we can make useful diagnostic plots. For
 this first series of steps, do not apply any transformation to the outputs of
 the function; use its output directly.
 
 \begin{itemize}
 \item
-  Select a set of 32 training points for the Branin function in the domain
-  $\mc{X} = [-5, 10] \times [0, 15]$ using a \emph{Sobol sequence.} This is a
+  Select a set of 32 training points for the Goldstein--Price function in the domain
+  $\mc{X} = [-2, 2] \times [-2, 2]$ using a \emph{Sobol sequence.} This is a
   so-called low-discrepancy sequence that produces ``quasirandom'' points that
   fill the space relatively evenly; see the Wikipedia article for more
   information, and note that this should be built into most scientific
@@ -246,7 +246,7 @@ the function; use its output directly.
   Gaussian process model is well calibrated this should be approximately
   standard normal. Is that the case?
 \item
-  Repeat the above using a log transformation to the output of the Branin
+  Repeat the above using a log transformation to the output of the Goldstein--Price
   function. Does the marginal likelihood improve? Does the model appear better
   calibrated?
 \end{itemize}
@@ -310,12 +310,12 @@ optimization procedure and observe its performance.
   maximization. We have minimization problems but we can make them maximization
   problems by negating if needed.
 \item
-  For the Branin function, make new heatmaps for the posterior mean and standard
+  For the Goldstein--Price function, make new heatmaps for the posterior mean and standard
   deviation from the 32 datapoints we used before using the model you selected.
   Make another heatmap for the \acro{EI} value, and place a mark where it is
   maximized. Does the identified point seem like a good next observation location?
 \item
-  For the Branin, \acro{SVM}, and \acro{LDA} functions, implement the following
+  For the Goldstein--Price, \acro{SVM}, and \acro{LDA} functions, implement the following
   experiment:
   \begin{itemize}
   \item
@@ -325,7 +325,7 @@ optimization procedure and observe its performance.
     \begin{itemize}
     \item
       Find the point $x$ that maximizes the expected improvement acquisition
-      function given the current data. For the Branin function, you can simply
+      function given the current data. For the Goldstein--Price function, you can simply
       measure \acro{EI} on a dense grid or on a dense Sobol set and find the
       maximum on that dense set.  For the other datasets, you can measure
       \acro{EI} on the unlabeled points and maximize.
